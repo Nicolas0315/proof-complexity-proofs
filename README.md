@@ -24,7 +24,7 @@ $v$ が始点なら $P(v)$ は空で、$C_v$ は単位節 $x_v$ です。それ�
 
 $a\to z$ と $b\to z$ の二辺を持つ DAG では、初期節は $a$、$b$、$\neg a\lor\neg b\lor z$、$\neg z$ です。伝播節を $a$ と解消して $\neg b\lor z$、次に $b$ と解消して $z$、最後に $\neg z$ と解消して $\Box$ を得ます。
 
-定義の参考文献は [Nordström, *Understanding Space in Proof Complexity*, 定義 3.12](https://jakobnordstrom.se/docs/publications/UnderstandingSpaceECCC.pdf#page=22) です。
+原典の定義 3.12 では終点が一意であると仮定しています。ここでは、終点が複数ある DAG にも同じ証明を適用できるよう、終点を一つ選ぶ形に一般化しています。[Ben-Sasson and Nordström, *Understanding Space in Proof Complexity*, 定義 3.12](https://jakobnordstrom.se/docs/publications/UnderstandingSpaceECCC.pdf#page=22)
 
 ## Tseitin 矛盾
 
@@ -40,6 +40,8 @@ $$
 
 CNF にするには、各頂点でパリティ条件に違反する局所割当てを列挙し、その割当てでだけ偽になる節を一つずつ加えます。具体的には、違反割当てが $x_e=0$ とする辺にはリテラル $x_e$ を、$x_e=1$ とする辺には $\neg x_e$ を取り、それらの論理和を節とします。この CNF と元の XOR 制約系は同じ割当てを許すため、CNF も充足不能です。
 
+このパリティの議論は CNF の充足不能性を示します。解消反駁を構成するには、CNF の節から解消規則で空節を導く必要があります。
+
 ### 例
 
 三角形では三辺に $x_1,x_2,x_3$ を割り当て、三頂点の電荷を順に $1,0,0$ とできます。
@@ -50,4 +52,4 @@ $$
 
 三式を XOR すると左辺が $0$、右辺が $1$ になります。
 
-定義と既知の解消下界の参考文献は [Ben-Sasson and Nordström, *From Small Space to Small Width in Resolution*, §4](https://jakobnordstrom.se/docs/publications/SpaceGeqWidth_ToCL.pdf#page=9) です。
+定義 4.1 はパリティ制約の CNF 符号化を与え、定理 4.3 はグラフの正則性と辺拡大性を仮定したときの解消空間の下界を示します。[Filmus et al., *From Small Space to Small Width in Resolution*, §4](https://jakobnordstrom.se/docs/publications/SpaceGeqWidth_ToCL.pdf#page=9)
